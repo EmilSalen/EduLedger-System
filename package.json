@@ -1,0 +1,15 @@
+{
+  "name": "eduledger-desktop",
+  "productName": "EduLedger",
+  "version": "0.1.0",
+  "description": "EduLedger — School Donation and Distribution Management System",
+  "main": "src/main/main.js",
+  "private": true,
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "12.11.1",
+    "ethers": "^6.17.0",
+    "mysql2": "^3.24.6"
+  }
+}

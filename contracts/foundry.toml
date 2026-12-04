@@ -1,0 +1,11 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc = "0.8.39"           # exact pin
+optimizer = true          # explicit — enabled, not relied on as default
+optimizer_runs = 200
+via_ir = false            # explicit — classic codegen
+evm_version = "cancun"    # basis in plan §8; verified before finalizing; never silently changed
+bytecode_hash = "ipfs"    # explicit — metadata hash method; ties §7 Step A's expected trailer shape to a named setting
+cbor_metadata = true      # explicit — CBOR trailer appended to runtime code; ties §7 Step A's trailer expectation to a named setting

@@ -1,0 +1,8 @@
+{
+  "_comment": "Legacy MySQL connection profile (the pre-SQLite backend). Not used by the current build. Copy to %APPDATA%\\EduLedger\\mysql.json if you need the legacy path, and never commit the real file.",
+  "host": "localhost",
+  "port": 3306,
+  "database": "eduledger",
+  "user": "eduledger_user",
+  "password": "REPLACE_WITH_REAL_PASSWORD"
+}

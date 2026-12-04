@@ -1,0 +1,168 @@
+/* ==========================================================================
+   EduLedger — Design Tokens
+   Aesthetic: "civic ledger" — the institutional trust of a paper ledger,
+   rendered in software. Cool off-white canvas, white surfaces, deep indigo
+   used sparingly as an accent, hairline borders, generous spacing.
+   ========================================================================== */
+
+:root {
+  /* ---- Palette: neutrals (cool gray) ---- */
+  --c-ink-900: #0d1526;
+  --c-ink-800: #1a2337;
+  --c-ink-700: #2b3651;
+  --c-ink-600: #47536e;
+  --c-ink-500: #66728c;
+  --c-ink-400: #8b95ab;
+  --c-ink-300: #b4bccc;
+  --c-ink-200: #d8dde8;
+  --c-ink-150: #e4e8f0;
+  --c-ink-100: #edf0f5;
+  --c-ink-50:  #f5f7fa;
+  --c-white:    #ffffff;
+
+  /* ---- Palette: accent (indigo) ---- */
+  --c-accent-900: #1e1b4b;
+  --c-accent-800: #2b2565;
+  --c-accent-700: #372f80;
+  --c-accent-600: #4338a8;
+  --c-accent-500: #5046c8;
+  --c-accent-400: #6d64de;
+  --c-accent-300: #918aeb;
+  --c-accent-200: #bab5f3;
+  --c-accent-100: #dedbfb;
+  --c-accent-50:  #efedfe;
+
+  /* ---- Palette: semantic ---- */
+  --c-green-700: #0f6b4f;
+  --c-green-600: #12825f;
+  --c-green-500: #199b72;
+  --c-green-100: #d6f2e7;
+  --c-green-50:  #ebfaf4;
+
+  --c-amber-700: #92620d;
+  --c-amber-600: #b0760f;
+  --c-amber-500: #d08d12;
+  --c-amber-100: #fbeecd;
+  --c-amber-50:  #fdf7e8;
+
+  --c-rose-700:  #a02c4f;
+  --c-rose-600:  #c23a63;
+  --c-rose-500:  #dc4e78;
+  --c-rose-100:  #fbdde4;
+  --c-rose-50:   #fdf0f3;
+
+  --c-teal-700: #0f5f6b;
+  --c-teal-600: #147887;
+  --c-teal-500: #1a8f9f;
+  --c-teal-100: #d3edf1;
+  --c-teal-50:  #eaf7f9;
+
+  /* ---- Semantic aliases ---- */
+  --canvas:          #f4f6fa;
+  --surface:         #ffffff;
+  --surface-sunken:  #f8fafc;
+  --surface-raised:  #ffffff;
+  --surface-inverse: #131c2f;
+
+  --text-strong:  var(--c-ink-900);
+  --text-body:    var(--c-ink-700);
+  --text-muted:   var(--c-ink-500);
+  --text-faint:   var(--c-ink-400);
+  --text-on-accent: #ffffff;
+
+  --border:        #e3e8f0;
+  --border-strong: #cdd4e1;
+  --border-accent: var(--c-accent-200);
+
+  --accent:        var(--c-accent-600);
+  --accent-hover:  var(--c-accent-700);
+  --accent-soft:   var(--c-accent-50);
+  --focus-ring:    var(--c-accent-400);
+
+  --success: var(--c-green-600);
+  --success-soft: var(--c-green-50);
+  --success-border: var(--c-green-100);
+  --warning: var(--c-amber-600);
+  --warning-soft: var(--c-amber-50);
+  --warning-border: var(--c-amber-100);
+  --danger: var(--c-rose-600);
+  --danger-soft: var(--c-rose-50);
+  --danger-border: var(--c-rose-100);
+  --info: var(--c-teal-600);
+  --info-soft: var(--c-teal-50);
+  --info-border: var(--c-teal-100);
+
+  /* ---- Typography ---- */
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Public Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  --fs-display: 1.875rem;   /* 30px  page title */
+  --fs-h1:      1.5rem;     /* 24px  section heading */
+  --fs-h2:      1.1875rem;  /* 19px  card heading */
+  --fs-h3:      1rem;       /* 16px  sub-heading */
+  --fs-body:    0.9375rem;  /* 15px  body text */
+  --fs-sm:      0.8125rem;  /* 13px  secondary / table */
+  --fs-xs:      0.75rem;    /* 12px  labels / badge */
+  --fs-stat:    2rem;       /* 32px  stat figure */
+
+  --lh-tight: 1.2;
+  --lh-snug:  1.4;
+  --lh-body:  1.6;
+
+  --tracking-caps: 0.07em;
+
+  /* ---- Spacing scale ---- */
+  --sp-1:  0.25rem;
+  --sp-2:  0.5rem;
+  --sp-3:  0.75rem;
+  --sp-4:  1rem;
+  --sp-5:  1.25rem;
+  --sp-6:  1.5rem;
+  --sp-8:  2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+
+  /* ---- Radius ---- */
+  --r-xs:   4px;
+  --r-sm:   6px;
+  --r-md:   8px;
+  --r-lg:   12px;
+  --r-xl:   16px;
+  --r-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --shadow-xs: 0 1px 2px rgba(13, 21, 38, 0.05);
+  --shadow-sm: 0 1px 3px rgba(13, 21, 38, 0.07), 0 1px 2px rgba(13, 21, 38, 0.04);
+  --shadow-md: 0 4px 12px rgba(13, 21, 38, 0.08), 0 1px 3px rgba(13, 21, 38, 0.05);
+  --shadow-lg: 0 12px 32px rgba(13, 21, 38, 0.12), 0 2px 8px rgba(13, 21, 38, 0.06);
+  --shadow-accent: 0 4px 14px rgba(67, 56, 168, 0.25);
+
+  /* ---- Layout metrics ---- */
+  --sidebar-w: 252px;
+  --sidebar-w-collapsed: 72px;
+  --topbar-h: 60px;
+  --content-max: 1440px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+
+  --z-sticky: 20;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+}
+
+/* Respect the OS "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

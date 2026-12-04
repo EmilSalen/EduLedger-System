@@ -1,0 +1,29 @@
+{
+  "appId": "org.eduledger.desktop",
+  "productName": "EduLedger",
+  "directories": {
+    "output": "release-final"
+  },
+  "files": [
+    "src/**/*",
+    "database/schema-sqlite.sql",
+    "assets/icon.png",
+    "package.json"
+  ],
+  "win": {
+    "icon": "assets/icon.png",
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ]
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": false,
+    "artifactName": "EduLedger-Setup-${version}.${ext}"
+  },
+  "portable": {
+    "artifactName": "EduLedger-Portable-${version}.${ext}"
+  }
+}

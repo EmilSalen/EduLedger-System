@@ -1,0 +1,9 @@
+{
+  "_comment": "Copy to %APPDATA%\\EduLedger\\contract.json after deploying or attaching to EduLedgerAnchor. Replace every placeholder value. Never commit the real file.",
+  "network": "base-sepolia",
+  "chainId": 84532,
+  "address": "0x0000000000000000000000000000000000000000",
+  "deployedAt": "1970-01-01T00:00:00.000Z",
+  "approvedCreationSha256": "REPLACE_WITH_SHA256_OF_APPROVED_CREATION_BYTECODE",
+  "approvedRuntimeSha256": "REPLACE_WITH_SHA256_OF_APPROVED_RUNTIME_BYTECODE"
+}

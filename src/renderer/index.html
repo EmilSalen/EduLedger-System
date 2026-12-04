@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>EduLedger</title>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="shell">
+
+    <!-- ================= Sidebar ================= -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="brand__mark" id="brandMark"></span>
+        <span class="brand__text">
+          <span class="brand__name">EduLedger</span>
+          <span class="brand__tag">Donation Ledger</span>
+        </span>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group__label">Main</div>
+          <a class="nav-item" href="#/dashboard" data-route="dashboard"><span class="nav-item__icon" data-icon="dashboard"></span><span class="nav-item__label">Dashboard</span></a>
+          <a class="nav-item" href="#/donors" data-route="donors"><span class="nav-item__icon" data-icon="donors"></span><span class="nav-item__label">Donors</span><span class="nav-item__count">48</span></a>
+          <a class="nav-item" href="#/donations" data-route="donations"><span class="nav-item__icon" data-icon="donations"></span><span class="nav-item__label">Donations</span><span class="nav-item__count">7</span></a>
+          <a class="nav-item" href="#/inventory" data-route="inventory"><span class="nav-item__icon" data-icon="inventory"></span><span class="nav-item__label">Inventory</span></a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group__label">Operations</div>
+          <a class="nav-item" href="#/beneficiaries" data-route="beneficiaries"><span class="nav-item__icon" data-icon="beneficiaries"></span><span class="nav-item__label">Beneficiaries</span></a>
+          <a class="nav-item" href="#/distributions" data-route="distributions"><span class="nav-item__icon" data-icon="distributions"></span><span class="nav-item__label">Distributions</span></a>
+          <a class="nav-item" href="#/blockchain" data-route="blockchain"><span class="nav-item__icon" data-icon="blockchain"></span><span class="nav-item__label">Blockchain Verification</span></a>
+          <a class="nav-item" href="#/activity-log" data-route="activity-log"><span class="nav-item__icon" data-icon="doc"></span><span class="nav-item__label">Activity Log</span></a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group__label">Insights</div>
+          <a class="nav-item" href="#/reports" data-route="reports"><span class="nav-item__icon" data-icon="reports"></span><span class="nav-item__label">Reports</span></a>
+          <a class="nav-item" href="#/settings" data-route="settings"><span class="nav-item__icon" data-icon="settings"></span><span class="nav-item__label">Settings</span></a>
+        </div>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="sidebar__user" id="userButton" type="button">
+          <span class="avatar" id="sidebarAvatar">MV</span>
+          <span class="sidebar__user-meta">
+            <span class="sidebar__user-name">Maria Villanueva</span>
+            <span class="sidebar__user-role">Program Administrator</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= Topbar ================= -->
+    <header class="topbar">
+      <button class="topbar__toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar"></button>
+      <div class="topbar__divider"></div>
+
+      <div class="topbar__search">
+        <input id="globalSearch" type="search" placeholder="Search donors, donations, items…" aria-label="Global search" />
+        <kbd>Ctrl K</kbd>
+      </div>
+
+      <div class="topbar__actions">
+        <button class="icon-btn" id="notificationsBtn" type="button" aria-label="Notifications"></button>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="Help"></button>
+        <div class="topbar__divider"></div>
+        <button class="topbar__profile" id="profileBtn" type="button">
+          <span class="avatar avatar--sm">MV</span>
+          <span class="topbar__profile-meta">
+            <span class="topbar__profile-name">Maria Villanueva</span>
+            <span class="topbar__profile-role">Administrator</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= Page content ================= -->
+    <main class="content" id="content">
+      <div class="content__inner" id="app"></div>
+    </main>
+  </div>
+
+  <noscript>EduLedger requires JavaScript.</noscript>
+</body>
+</html>

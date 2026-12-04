@@ -1,0 +1,43 @@
+{
+  "appId": "org.eduledger.desktop.stage6c",
+  "productName": "EduLedger-Stage6C",
+  "directories": {
+    "output": "release-stage6c"
+  },
+  "files": [
+    "src/**/*",
+    "database/schema-sqlite.sql",
+    "assets/icon.png",
+    "scripts/stage6c-packaged-rehearsal.js",
+    "package.json"
+  ],
+  "extraMetadata": {
+    "main": "scripts/stage6c-packaged-rehearsal.js"
+  },
+  "win": {
+    "icon": "assets/icon.png",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": false,
+    "artifactName": "EduLedger-Stage6C-Setup-${version}.${ext}"
+  },
+  "portable": {
+    "artifactName": "EduLedger-Stage6C-Portable-${version}.${ext}"
+  }
+}

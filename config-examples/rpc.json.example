@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to %APPDATA%\\EduLedger\\rpc.json. Base Sepolia public endpoint shown; no API key required. Never commit the real file.",
+  "schemaVersion": 1,
+  "network": "base-sepolia",
+  "rpcUrl": "https://sepolia.base.org",
+  "chainId": 84532
+}

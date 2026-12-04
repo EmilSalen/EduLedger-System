@@ -1,0 +1,26 @@
+node_modules/
+dist/
+release/
+release-*/
+shots/
+*.log
+.env
+.env.*
+dev-wallet*.json
+rpc.json
+contract.json
+mysql.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
+
+# Foundry build output (the APPROVED artifact is tracked under contracts/approved/)
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/forge-std/out/
+contracts/lib/forge-std/cache/
