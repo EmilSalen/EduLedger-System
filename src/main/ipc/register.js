@@ -44,9 +44,10 @@ const READS = {
   'dashboard:distribution-stats': () => dashboard.distributionStats(),
   'dashboard:activity': (a) => events.list(a.limit),
 
-  // settings
+  // settings (account = single actor, users row 1 — display name only)
   'settings:get-organization': () => dashboard.getOrganization(),
   'settings:get-preferences': (a) => dashboard.getPreferences(a.keys),
+  'settings:get-account': () => dashboard.getAccount(),
 
   // donors
   'donors:list': (a) => donors.list({ search: a.search, limit: a.limit }),
@@ -121,6 +122,7 @@ const WRITES = {
 
   'settings:save-organization': (a) => dashboard.saveOrganization(a),
   'settings:save-preferences': (a) => dashboard.savePreferences(a.pairs),
+  'settings:save-account': (a) => dashboard.saveAccount(a),
 
   // anchoring workflows — the deliberate chain-touching writes.
   // anchor:plan creates ONE Pending batch from eligible Local events

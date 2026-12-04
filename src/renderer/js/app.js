@@ -5,8 +5,8 @@
 
 import { Icons } from './icons.js';
 import { navigate, registerRoute, startRouter } from './router.js';
-import { toast, openModal, closeModal, escapeHtml } from './components/ui.js';
-import { data, isLive } from './data/api.js';
+import { toast, openModal, closeModal, escapeHtml, initialsFor, roleLabel } from './components/ui.js';
+import { data, actions, isLive } from './data/api.js';
 
 /* The raw preload bridge — app.js needs it for lightweight count queries that
    would be wasteful to map through the data layer. Everything else goes
@@ -219,12 +219,91 @@ document.getElementById('helpBtn').addEventListener('click', () => {
 });
 
 document.getElementById('profileBtn').addEventListener('click', () => {
-  toast('Account management arrives with the backend stage.', 'info');
+  openAccountModal();
 });
 
 document.getElementById('userButton').addEventListener('click', () => {
   navigate('settings');
 });
+
+/* ---- Account identity (single actor, users row 1) ----
+   The DB row owns the name shown in the sidebar and topbar; the static
+   shell only carries a neutral default until this loader runs. Silent on
+   failure — the shell works without it (same discipline as nav counts). */
+function applyAccountIdentity(account) {
+  if (!account || !account.full_name) return;
+  const name = String(account.full_name);
+  const initials = initialsFor(name);
+  const role = roleLabel(account.role);
+  const sidebarAvatar = document.getElementById('sidebarAvatar');
+  const topbarAvatar = document.getElementById('topbarAvatar');
+  const sidebarName = document.getElementById('sidebarUserName');
+  const topbarName = document.getElementById('topbarUserName');
+  const sidebarRole = document.getElementById('sidebarUserRole');
+  const topbarRole = document.getElementById('topbarUserRole');
+  if (sidebarAvatar) sidebarAvatar.textContent = initials;
+  if (topbarAvatar) topbarAvatar.textContent = initials;
+  if (sidebarName) sidebarName.textContent = name;
+  if (topbarName) topbarName.textContent = name;
+  if (sidebarRole) sidebarRole.textContent = role;
+  if (topbarRole) topbarRole.textContent = role;
+}
+
+async function refreshAccountIdentity() {
+  if (!isLive) return;
+  try {
+    const res = await bridge.settings['get-account']();
+    if (res && res.ok) applyAccountIdentity(res.data);
+  } catch {
+    /* identity is decoration — never block the shell */
+  }
+}
+refreshAccountIdentity();
+
+/* Settings-page saves re-render that page; this hook lets them sync the
+   sidebar/topbar in the same tick without re-importing app.js. */
+window.__eduledgerApplyAccount = applyAccountIdentity;
+
+/* Renaming goes through settings:save-account and updates both chrome
+   spots plus the Settings page field the next time it renders. */
+function openAccountModal() {
+  const current = document.getElementById('sidebarUserName');
+  const known = current && current.textContent !== 'EduLedger' ? current.textContent : '';
+  openModal({
+    title: 'Account',
+    sub: isLive ? 'Change the display name for this account.' : 'Run the desktop app to change the account name.',
+    body: `
+      <div class="field">
+        <label class="field__label" for="acctName">Display name</label>
+        <input class="input" id="acctName" value="${escapeHtml(known)}" ${isLive ? '' : 'disabled'} />
+        <span class="field__hint">Shown in the sidebar and topbar. The username and role are fixed.</span>
+      </div>
+      <p class="muted" style="font-size:var(--fs-sm);min-height:18px" id="acctError"></p>`,
+    footer: isLive
+      ? `<button class="btn btn--secondary" data-close>Cancel</button>
+         <button class="btn btn--primary" id="acctSaveBtn">Save</button>`
+      : `<button class="btn btn--secondary" data-close>Close</button>`,
+    onOpen(overlay) {
+      overlay.querySelector('[data-close]').addEventListener('click', closeModal);
+      const saveBtn = overlay.querySelector('#acctSaveBtn');
+      if (!saveBtn) return;
+      saveBtn.addEventListener('click', async () => {
+        const input = overlay.querySelector('#acctName');
+        const errEl = overlay.querySelector('#acctError');
+        saveBtn.disabled = true;
+        try {
+          const saved = await actions.settings.saveAccount(input.value.trim());
+          closeModal();
+          applyAccountIdentity(saved);
+          toast(`Display name saved: ${escapeHtml(saved.full_name)}.`, 'success');
+        } catch (err) {
+          errEl.textContent = err.message;
+          saveBtn.disabled = false;
+        }
+      });
+    },
+  });
+}
 
 /* ---- Live sidebar counts (donors · donations · pending review) ----
    The static shell ships with hard-coded numbers; replace them with real

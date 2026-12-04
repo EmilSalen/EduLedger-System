@@ -413,6 +413,14 @@ export const data = {
     return out;
   },
 
+  /* ---- account: the single actor (users row 1) whose name appears in the
+     sidebar/topbar. Preview mode shows the same neutral default the shell
+     ships with. Password/username/role are never editable here. ---- */
+  async account() {
+    if (!bridge) return { user_id: 1, username: 'single-actor', full_name: 'Single Actor (system)', role: 'admin' };
+    return call(() => bridge.settings['get-account']());
+  },
+
   /* ---- backup & restore (checked facts only; dialogs live in main) ---- */
   async backupInfo() {
     if (!bridge) {
@@ -465,6 +473,7 @@ export const actions = {
   settings: {
     saveOrganization: (payload) => { needBridge(); return call(() => bridge.settings['save-organization'](payload)); },
     savePreferences: (pairs) => { needBridge(); return call(() => bridge.settings['save-preferences']({ pairs })); },
+    saveAccount: (fullName) => { needBridge(); return call(() => bridge.settings['save-account']({ fullName })); },
   },
   backup: {
     create: () => { needBridge(); return call(() => bridge.backup.create()); },

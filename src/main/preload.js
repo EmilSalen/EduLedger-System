@@ -19,9 +19,10 @@ const CHANNELS = [
   'dashboard:donation-counts', 'dashboard:inventory-health',
   'dashboard:beneficiary-stats', 'dashboard:distribution-stats',
   'dashboard:activity',
-  // settings
+  // settings (account = single actor, users row 1 — display name only)
   'settings:get-organization', 'settings:get-preferences',
   'settings:save-organization', 'settings:save-preferences',
+  'settings:get-account', 'settings:save-account',
   // donors
   'donors:list', 'donors:get', 'donors:create', 'donors:update',
   // categories

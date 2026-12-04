@@ -312,3 +312,25 @@ export function escapeHtml(value) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
+
+/* --------------------------------------------------------------------------
+   Account identity — derived labels for the single actor (users row 1).
+   Kept next to avatar() so the initials logic stays identical everywhere.
+   -------------------------------------------------------------------------- */
+
+export function initialsFor(fullName) {
+  return String(fullName || '')
+    .split(/\s+/)
+    .filter((w) => /[A-Za-zÀ-ž]/.test(w))
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase() || 'EV';
+}
+
+export function roleLabel(role) {
+  return role === 'admin' ? 'Administrator'
+    : role === 'staff' ? 'Staff'
+    : role === 'viewer' ? 'Viewer'
+    : 'Account';
+}

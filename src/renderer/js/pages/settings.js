@@ -5,7 +5,7 @@
    ========================================================================== */
 
 import { Icons } from '../icons.js';
-import { card, sampleBanner, toast, escapeHtml, openModal, closeModal } from '../components/ui.js';
+import { card, sampleBanner, toast, escapeHtml, openModal, closeModal, roleLabel } from '../components/ui.js';
 import { data, actions, meta, isLive, shortDateTime } from '../data/api.js';
 
 function fmtBytes(n) {
@@ -16,7 +16,9 @@ function fmtBytes(n) {
 }
 
 export async function render(el) {
-  const [org, prefs, m] = await Promise.all([data.organization(), data.preferences(), meta()]);
+  const [org, prefs, m, account] = await Promise.all([
+    data.organization(), data.preferences(), meta(), data.account(),
+  ]);
   const backupInfo = isLive ? await data.backupInfo() : { databasePath: '%APPDATA%\\EduLedger\\eduledger.db', backupFolder: '%APPDATA%\\EduLedger\\backups', backups: [] };
 
   el.innerHTML = `
@@ -30,6 +32,24 @@ export async function render(el) {
     </header>
 
     <section class="section grid grid--2">
+      ${card({
+        title: 'Account',
+        sub: 'The account whose name appears in the sidebar and topbar',
+        body: `
+          <div class="kv-list" style="margin-bottom: 12px">
+            <div class="kv-list__row"><span class="kv-list__key">Username</span><span class="kv-list__value">${escapeHtml(account.username)}</span></div>
+            <div class="kv-list__row"><span class="kv-list__key">Role</span><span class="kv-list__value">${escapeHtml(roleLabel(account.role))}</span></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="acctFullName">Display name</label>
+            <input class="input" id="acctFullName" value="${escapeHtml(account.full_name)}" ${isLive ? '' : 'disabled'} />
+            <span class="field__hint">Shown in the sidebar and topbar. The username and role are fixed.</span>
+          </div>
+          <div style="margin-top:18px">
+            <button class="btn btn--primary" data-action="save-account" ${isLive ? '' : 'disabled'}>${Icons.check} Save display name</button>
+          </div>`,
+      })}
+
       ${card({
         title: 'School Information',
         sub: 'Saved to the local database',
@@ -152,7 +172,11 @@ export async function render(el) {
         return;
       }
       try {
-        if (btn.dataset.action === 'save-profile') {
+        if (btn.dataset.action === 'save-account') {
+          const saved = await actions.settings.saveAccount(el.querySelector('#acctFullName').value.trim());
+          toast(`Display name saved: ${escapeHtml(saved.full_name)}.`, 'success');
+          if (window.__eduledgerApplyAccount) window.__eduledgerApplyAccount(saved);
+        } else if (btn.dataset.action === 'save-profile') {
           const saved = await actions.settings.saveOrganization({
             name: el.querySelector('#orgName').value.trim(),
             address: el.querySelector('#orgAddress').value.trim() || null,

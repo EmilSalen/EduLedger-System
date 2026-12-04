@@ -108,6 +108,36 @@ async function distributionStats() {
   return { ...rows[0], childrenServed: served[0].children };
 }
 
+/* ---- account (single actor, user_id 1) ---- */
+
+/* The displayed identity lives in users row 1 — the same row the write
+   paths stamp via DEV_ACTOR. Only the display name is editable; username,
+   role, and the unusable password credential stay fixed. */
+const SINGLE_ACTOR_ID = 1;
+
+async function getAccount() {
+  const rows = await query(
+    `SELECT user_id, username, full_name, role, is_active
+     FROM users WHERE user_id = ?`,
+    [SINGLE_ACTOR_ID]
+  );
+  const row = rows[0];
+  if (!row) throw new Error('Account row is missing (users.user_id=1).');
+  return row;
+}
+
+async function saveAccount({ fullName }) {
+  const current = await getAccount();
+  const name = String(fullName ?? '').trim();
+  if (!name) throw new Error('Display name is required.');
+  if (name === current.full_name) return current;
+  await query(
+    `UPDATE users SET full_name = ? WHERE user_id = ?`,
+    [name, SINGLE_ACTOR_ID]
+  );
+  return getAccount();
+}
+
 /* ---- organization + preferences (settings page) ---- */
 
 async function getOrganization() {
@@ -153,4 +183,5 @@ module.exports = {
   stats, donationMix, monthlyDonations, donationCounts, inventoryHealth,
   beneficiaryStats, distributionStats,
   getOrganization, saveOrganization, getPreferences, savePreferences,
+  getAccount, saveAccount,
 };
