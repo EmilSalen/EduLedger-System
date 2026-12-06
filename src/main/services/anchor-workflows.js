@@ -26,6 +26,7 @@ const providerModule = require('../blockchain/provider');
 const walletStore = require('../blockchain/wallet-store');
 const anchor = require('../blockchain/anchor');
 const preflight = require('../blockchain/preflight');
+const provisionDefaults = require('../blockchain/provision-defaults');
 const { safeStorage } = require('electron');
 
 /* Signing assets are prepared through the wallet-store + provider modules,
@@ -85,9 +86,20 @@ async function buildChainSeam({ rootHex = null } = {}) {
 /* --------------------------------------------------------------- */
 
 async function connectProvider() {
+  /* First-use machine setup: rpc.json/contract.json are machine-local and
+     ship with neither the installer nor the repo, so a fresh PC correctly
+     reports RPC_NOT_CONFIGURED / CONTRACT_NOT_DEPLOYED. Write the known-good
+     PUBLIC defaults (public endpoint + public deployed-contract record)
+     only when a file is absent — existing files are never modified, and
+     failures degrade to the unchanged fail-closed load below. */
+  const provisioned = provisionDefaults.ensureChainConfigDefaults({});
   const init = await providerModule.initialize({});
   return {
     ok: init.ok,
+    provisioned: {
+      rpc: provisioned.rpc.action,
+      contract: provisioned.contract.action,
+    },
     ...providerModule.currentStatus(),
   };
 }
